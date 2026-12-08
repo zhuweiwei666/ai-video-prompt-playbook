@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Photo-to-Video &amp; Virtual Try-On Prompt Builder (Open-Source Playbook)</title>
+  <meta name="description" content="Free interactive prompt builder and camera-motion reference guide for AI photo-to-video animation, virtual outfit try-on, and portrait generation." />
+  <link rel="canonical" href="https://zhuweiwei666.github.io/ai-video-prompt-playbook/" />
+  <style>
+    :root { --bg:#0b0d13; --card:#131722; --border:#23293a; --ink:#f8fafc; --muted:#94a3b8; --accent:#6366f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; line-height:1.6; }
+    main { max-width:920px; margin:0 auto; padding:40px 20px 72px; }
+    h1 { font-size:32px; letter-spacing:-0.025em; margin:0 0 10px; }
+    h2 { font-size:20px; margin:28px 0 12px; }
+    p { color:var(--muted); margin:0 0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; margin-top:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px; text-transform:uppercase; }
+    select, textarea { width:100%; background:#090b10; color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:14px; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 20px; font-weight:600; cursor:pointer; margin-top:12px; }
+    a { color:#818cf8; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    ul { color:var(--muted); padding-left:20px; }
+    li { margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI Photo-to-Video &amp; Virtual Try-On Prompt Builder</h1>
+    <p>Compose structured camera-trajectory, subject-motion, and fabric-consistency prompts for generative video and virtual wardrobe workflows.</p>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="camera">Camera Trajectory</label>
+          <select id="camera">
+            <option value="Smooth 360-degree eye-level camera orbit, 50mm prime lens">360° Cinematic Orbit</option>
+            <option value="Slow stabilized dolly-in from medium shot to close portrait, shallow depth of field">Slow Editorial Dolly-In</option>
+            <option value="Subtle handheld parallax pan with gentle foreground bokeh shift">Parallax Cinema Pan</option>
+            <option value="12fps handcrafted stop-motion claymation tabletop framing">Claymation Stop-Motion</option>
+          </select>
+        </div>
+        <div>
+          <label for="motion">Subject Micro-Motion</label>
+          <select id="motion">
+            <option value="natural blink, relaxed warm expression, hair moving softly in ambient breeze">Natural Portrait Breeze</option>
+            <option value="confident runway turn showcasing natural fabric drape and posture">Fashion Lookbook Turn</option>
+            <option value="gentle warm hug gesture with consistent facial identity and hand geometry">Warm Hug Transition</option>
+          </select>
+        </div>
+        <div>
+          <label for="light">Lighting Continuity</label>
+          <select id="light">
+            <option value="soft golden-hour rim lighting, preserved skin texture and background exposure">Golden Hour Rim Light</option>
+            <option value="clean diffused studio key light with neutral color balance">Diffused Studio Key</option>
+            <option value="cinematic moody twilight bokeh with balanced facial fill light">Cinematic Twilight</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label for="out">Compiled Prompt</label>
+        <textarea id="out" rows="3" readonly></textarea>
+        <button type="button" id="copyBtn">Copy Structured Prompt</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reference Browser Workflows &amp; Template Benchmarks</h2>
+      <p>Test these structured prompts directly in browser-based generative workspaces without local GPU setup:</p>
+      <ul>
+        <li><a href="https://cling-ai.com/photo-to-video">Cling AI Photo-to-Video Studio</a> — Ready-to-run 360° orbit, claymation, hug, and custom motion templates for still portraits and illustrations.</li>
+        <li><a href="https://cling-ai.com/dress-up">AI Dress Up &amp; Virtual Outfit Try-On</a> — Preview business suits, evening gowns, streetwear, kimono, and hanfu while preserving pose and identity.</li>
+        <li><a href="https://cling-ai.com/image-generator">Browser AI Image Generator</a> — Generate clean base portraits, anime art, and product scenes from text prompts.</li>
+        <li><a href="https://github.com/zhuweiwei666/ai-video-prompt-playbook">GitHub Repository (MIT Open Source)</a> — Contribute new tested camera trajectories and fabric descriptors.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    function update() {
+      var c = document.getElementById('camera').value;
+      var m = document.getElementById('motion').value;
+      var l = document.getElementById('light').value;
+      document.getElementById('out').value = c + ', ' + m + ', ' + l + ', consistent subject identity, smooth temporal coherence.';
+    }
+    ['camera','motion','light'].forEach(function(id){ document.getElementById(id).addEventListener('change', update); });
+    document.getElementById('copyBtn').addEventListener('click', function(){
+      navigator.clipboard.writeText(document.getElementById('out').value);
+      this.textContent = 'Copied!';
+      var self = this;
+      setTimeout(function(){ self.textContent = 'Copy Structured Prompt'; }, 1600);
+    });
+    update();
+  </script>
+</body>
+</html>
