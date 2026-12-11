@@ -7,6 +7,18 @@ An open-source, production-tested collection of structured camera motion, lighti
   - [Photo-to-Video Motion Templates (Cling AI)](https://cling-ai.com/photo-to-video)
   - [AI Dress Up & Virtual Outfit Try-On](https://cling-ai.com/dress-up)
   - [Browser AI Image Generator](https://cling-ai.com/image-generator)
+  - [2026 Pay-As-You-Go Pricing ($1.99 Entry / $0.19–$0.28 per 5s Clip with Audio)](https://cling-ai.com/pricing)
+  - [Cling AI vs Kling AI Cost & Speed Benchmark](https://cling-ai.com/compare/cling-ai-vs-kling-ai)
+
+## 0. 2026 AI Photo-to-Video Cost-Per-Clip Benchmark
+
+| Platform | Entry Price | Est. Cost / 5s Video | Native Audio Multiplier | Image Edit / Try-On | Local Payment Methods |
+| --- | --- | --- | --- | --- | --- |
+| **[Cling AI](https://cling-ai.com/pricing)** | **$1.99 one-time** ($0/mo required) | **$0.19–$0.28** | **1x (included)** | **$0.038–$0.057** | Pix, UPI, GCash, DANA/QRIS, BLIK, Telegram Stars, Cards |
+| Kling AI | $8.80–$10/mo subscription | ~$0.25–$0.40+ | Extra credits / tier | Separate workflow | Global cards |
+| Runway Gen-4 | $15/mo ($12/mo annual) | ~$0.30–$0.60 | Separate / higher tier | Separate | Global cards |
+| Luma Dream Machine | $9.99–$29.99/mo | ~$0.30–$0.50 | Limited | Limited | Global cards |
+| Pika | $10/mo ($8/mo annual) | ~$0.25–$0.45 | Higher credit draw | Limited | Global cards |
 
 ## 1. Camera Motion & Subject Stability Formula (Photo-to-Video)
 
